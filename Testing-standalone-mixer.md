@@ -58,5 +58,5 @@ report analytics (update times as appropriate):
 
     $MIXER_CMD_DIR/mixc report \
     --string_attributes='destination.service=helloworld.default.svc.cluster.local,request.path="/",request.method="GET",request.useragent="mixc"' \
-    --stringmap_attributes="request.headers=x-api-key:$API_KEY" \
+    --stringmap_attributes="request.headers=x-api-key:$API_KEY,destination.labels=istio:test" \
     --timestamp_attributes="request.time=$REQUEST_TIME,response.time=$RESPONSE_TIME"
