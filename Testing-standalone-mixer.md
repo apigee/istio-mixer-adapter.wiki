@@ -4,7 +4,8 @@
 
 ### create your mixs config
 
-Be sure to set the appropriate values in the source files first.
+Be sure to set the appropriate values in the source files first. 
+If you change the source values, remember to rerun this `cat` command.
 
     ADAPTER_DIR=$GOPATH/src/github.com/apigee/istio-mixer-adapter
     MIXER_DIR=$GOPATH/src/istio.io/istio/mixer
