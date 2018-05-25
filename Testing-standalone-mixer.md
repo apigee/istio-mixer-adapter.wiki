@@ -25,17 +25,29 @@ note: on Mac OS, use `MIXER_CMD_DIR=$GOPATH/out/darwin_amd64/release`
 
 ### mixer check examples
 
+check api key from header:
+
     API_KEY=<your api key>
+
     $MIXER_CMD_DIR/mixc check \
     --string_attributes="destination.service=helloworld.default.svc.cluster.local,request.path="/"" \
     --stringmap_attributes="request.headers=x-api-key:$API_KEY,destination.labels=istio:test"
+
+check api key from request:
+
+    API_KEY=<your api key>
 
     $MIXER_CMD_DIR/mixc check --string_attributes="destination.service=helloworld.default.svc.cluster.local,request.path="/",request.api_key=$API_KEY"
 
 ### mixer report examples
 
+report analytics (update times as appropriate):
+
     API_KEY=<your api key>
+    REQUEST_TIME=2018-05-01T01:00:00Z
+    RESPONSE_TIME=2018-05-01T01:00:01Z
+
     $MIXER_CMD_DIR/mixc report \
     --string_attributes='destination.service=helloworld.default.svc.cluster.local,request.path="/",request.method="GET",request.useragent="mixc"' \
     --stringmap_attributes="request.headers=x-api-key:$API_KEY" \
-    --timestamp_attributes="request.time=2018-05-01T01:00:00Z,response.time=2018-05-01T01:01:00Z"
+    --timestamp_attributes="request.time=$REQUEST_TIME,response.time=$RESPONSE_TIME"
