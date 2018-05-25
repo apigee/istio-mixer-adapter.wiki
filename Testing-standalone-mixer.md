@@ -25,6 +25,7 @@ note: on Mac OS, use `MIXER_CMD_DIR=$GOPATH/out/darwin_amd64/release`
 
 ### mixer check examples
 
+    API_KEY=<your api key>
     $MIXER_CMD_DIR/mixc check \
     --string_attributes="destination.service=helloworld.default.svc.cluster.local,request.path="/"" \
     --stringmap_attributes="request.headers=x-api-key:$API_KEY,destination.labels=istio:test"
@@ -33,6 +34,7 @@ note: on Mac OS, use `MIXER_CMD_DIR=$GOPATH/out/darwin_amd64/release`
 
 ### mixer report examples
 
+    API_KEY=<your api key>
     $MIXER_CMD_DIR/mixc report \
     --string_attributes='destination.service=helloworld.default.svc.cluster.local,request.path="/",request.method="GET",request.useragent="mixc"' \
     --stringmap_attributes="request.headers=x-api-key:$API_KEY" \
