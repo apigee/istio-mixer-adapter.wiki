@@ -2,6 +2,10 @@
 
     bin/local_install.sh
 
+to build with debug for delve:
+
+    DEBUG=1 bin/local_install.sh
+
 ### create your mixs config
 
 Be sure to set the appropriate values in the source files first. 
@@ -23,6 +27,10 @@ If you change the source values, remember to rerun this `cat` command.
 
 note: on Mac OS, use `MIXER_CMD_DIR=$GOPATH/out/darwin_amd64/release`
 
+to run with delve:
+
+    dlv --listen=:2345 --headless=true --api-version=2 exec $MIXER_CMD_DIR/mixs -- server --alsologtostderr --configStoreURL=fs://$MIXER_DIR/testdata/config --log_output_level default:error,attributes:info,adapters:debug
+
 ### mixer check examples
 
 check api key from header:
@@ -37,7 +45,8 @@ check api key from request:
 
     API_KEY=<your api key>
 
-    $MIXER_CMD_DIR/mixc check --string_attributes="destination.service=helloworld.default.svc.cluster.local,request.path="/",request.api_key=$API_KEY"
+    $MIXER_CMD_DIR/mixc check \
+    --string_attributes="destination.service=helloworld.default.svc.cluster.local,request.path="/",request.api_key=$API_KEY"
 
 ### mixer report examples
 
