@@ -21,13 +21,21 @@ If you change the source values, remember to rerun this `cat` command.
 
 ### run mixer server
 
+Set mixer cmd dir to release build:
+
     MIXER_CMD_DIR=$GOPATH/out/linux_amd64/release
+
+Or debug build:
+
+    MIXER_CMD_DIR=$GOPATH/out/linux_amd64/release
+
+note: on Mac OS, use `MIXER_CMD_DIR=$GOPATH/out/darwin_amd64/release` or `MIXER_CMD_DIR=$GOPATH/out/darwin_amd64/debug`
+
+Then run mixs:
 
     $MIXER_CMD_DIR/mixs server --alsologtostderr --configStoreURL=fs://$MIXER_DIR/testdata/config --log_output_level default:error,attributes:info,adapters:debug
 
-note: on Mac OS, use `MIXER_CMD_DIR=$GOPATH/out/darwin_amd64/release`
-
-to run with delve:
+or, to run mixs with delve:
 
     dlv --listen=:2345 --headless=true --api-version=2 exec $MIXER_CMD_DIR/mixs -- server --alsologtostderr --configStoreURL=fs://$MIXER_DIR/testdata/config --log_output_level default:error,attributes:info,adapters:debug
 
