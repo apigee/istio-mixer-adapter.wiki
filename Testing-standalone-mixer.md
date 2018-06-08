@@ -27,7 +27,7 @@ Set mixer cmd dir to release build:
 
 Or debug build:
 
-    MIXER_CMD_DIR=$GOPATH/out/linux_amd64/release
+    MIXER_CMD_DIR=$GOPATH/out/linux_amd64/debug
 
 note: on Mac OS, use `MIXER_CMD_DIR=$GOPATH/out/darwin_amd64/release` or `MIXER_CMD_DIR=$GOPATH/out/darwin_amd64/debug`
 
