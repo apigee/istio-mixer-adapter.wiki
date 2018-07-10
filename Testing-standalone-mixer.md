@@ -17,7 +17,7 @@ If you change the source values, remember to rerun this `cat` command.
     cat $ADAPTER_DIR/samples/apigee/definitions.yaml \
       $ADAPTER_DIR/samples/apigee/handler.yaml \
       $ADAPTER_DIR/samples/apigee/rule.yaml \
-      > $MIXER_DIR/samples/apigee/config/apigee.yaml
+      > $MIXER_DIR/testdata/config/apigee.yaml
 
 ### run mixer server
 
