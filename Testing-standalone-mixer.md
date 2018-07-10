@@ -14,10 +14,10 @@ If you change the source values, remember to rerun this `cat` command.
     ADAPTER_DIR=$GOPATH/src/github.com/apigee/istio-mixer-adapter
     MIXER_DIR=$GOPATH/src/istio.io/istio/mixer
 
-    cat $ADAPTER_DIR/install/apigee-definitions.yaml \
-      $ADAPTER_DIR/install/apigee-handler.yaml \
-      $ADAPTER_DIR/install/apigee-rule.yaml \
-      > $MIXER_DIR/testdata/config/apigee.yaml
+    cat $ADAPTER_DIR/samples/apigee/definitions.yaml \
+      $ADAPTER_DIR/samples/apigee/handler.yaml \
+      $ADAPTER_DIR/samples/apigee/rule.yaml \
+      > $MIXER_DIR/samples/apigee/config/apigee.yaml
 
 ### run mixer server
 
