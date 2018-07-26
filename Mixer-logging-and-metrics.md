@@ -11,6 +11,8 @@ port-forward to ctrlz
 
 browse to [ctrlz console](http://localhost:9876) and set logging levels
 
+(alternatively, one could change the mixer args in the config to include a line like `--log_output_level=adapters:debug`)
+
 ### viewing logs
 
     kubectl -n istio-system log $(kubectl -n istio-system get po -l istio-mixer-type=policy -o 'jsonpath={.items[0].metadata.name}') mixer
