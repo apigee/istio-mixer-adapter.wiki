@@ -1,7 +1,7 @@
 # Logging and Metrics
 
 ## Policy mixer
-(note: for telemetry, just change `istio-mixer-type` in the commands below to `telemetry`)
+(for telemetry, use `istio-mixer-type=telemetry` in the commands below)
 
 ### set logging levels via ctrlz
 
