@@ -1,5 +1,3 @@
-# Logging and Metrics
-
 ## Policy mixer
 (for telemetry, use `istio-mixer-type=telemetry` in the commands below)
 
