@@ -1,6 +1,4 @@
-## Origin authentication failed.
-
-This is returned by the proxy and the request never reaches the Mixer adapter. It means that the JWT token is invalid.
+The `Origin authentication failed.` message is specific to JWT token authorization and is returned by the Istio proxy. When this happens, it means that the JWT token itself could not be validated and the request never reaches the Mixer adapter.
 
 #### Check your token
 
