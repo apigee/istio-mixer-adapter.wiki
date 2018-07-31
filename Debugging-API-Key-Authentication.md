@@ -18,18 +18,18 @@ Remember, a path like `/` or `/**` will match any path. You may also use '*' or 
 
     curl localhost/hello -H "x-api-key: wwTcvmHvQ7Dui2qwj43GlKJAOwmo"
 
-## Check the Mixer policy logs
+## Check the Mixer logs
 
-#### Set the Mixer adapter logging to debug level
+#### Set the Mixer policy adapter logging to debug level
 
-See the [Mixer-logging-and-metrics](Mixer-logging-and-metrics) page
+See the [Mixer-logging-and-metrics](Mixer-logging-and-metrics) page on how to set up and view the logs.
 
-#### Attempt to access your service and watch the logs
+#### Attempt to access your service and check the logs
 
-Look for a line that looks something like this:
+Check the logs for a line that looks something like this:
 
-   Resolve api: helloworld.default.svc.cluster.local, path: /hello, scopes: [scope1 scope2]
-   Selected: [helloworld]
-   Eliminated: [helloworld2 doesn't match path: /hello]
+    Resolve api: helloworld.default.svc.cluster.local, path: /hello, scopes: [scope1 scope2]
+    Selected: [helloworld]
+    Eliminated: [helloworld2 doesn't match path: /hello]
 
 This should give you the information you need as to why your request was rejected. 
