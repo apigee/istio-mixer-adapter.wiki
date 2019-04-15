@@ -28,7 +28,7 @@ If `disablePolicyChecks: true`, Istio is not enforcing policy. See [Istio docs](
 
 ### Are there errors in the policy mixer log?
 ```
-$ ki logs `ki get po -l istio-mixer-type=policy -o 'jsonpath={.items[0].metadata.name}';` mixer | grep error
+$ kubectl -n istio-system logs `kubectl -n istio-system get po -l istio-mixer-type=policy -o 'jsonpath={.items[0].metadata.name}';` mixer | grep error
 ```
 
 ### Is the adapter running?
