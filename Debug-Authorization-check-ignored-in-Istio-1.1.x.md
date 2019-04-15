@@ -55,7 +55,7 @@ handler   apigee-handler   apigee
 
 ###  Is the rule correct?
 ```
-$ kubectl -n istio-system get rule apigee-rule -o custom-columns=NAMESPACE:MATCH:.spec.match
+$ kubectl -n istio-system get rule apigee-rule -o custom-columns=MATCH:.spec.match
 
 MATCH
 context.reporter.kind == "inbound" && destination.namespace == "default"
