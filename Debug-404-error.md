@@ -19,14 +19,15 @@ Istio is like an onion, it has layers. A good way to debug a 404 is to work outw
 
 ### The backend workload
 
+    WORKLOAD_POD=helloworld-v1-d4557d97b-67fhm
+
 Verify you can access the workload from the sidecar:
 
-    kubectl exec helloworld-v1-d4557d97b-67fhm -c istio-proxy -- curl localhost:5000/hello
+    kubectl exec $WORKLOAD_POD -c istio-proxy -- curl localhost:5000/hello
 
 ### The backend sidecar
 
-    WORKLOAD_POD=helloworld-v1-d4557d97b-67fhm
-    POD_IP=$(kubectl get pod $PODNAME -o jsonpath='{.status.podIP}')
+    POD_IP=$(kubectl get pod $WORKLOAD_POD -o jsonpath='{.status.podIP}')
 
 Simulate accessing the workload through the sidecar. Via HTTP:
 
