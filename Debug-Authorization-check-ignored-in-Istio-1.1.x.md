@@ -26,6 +26,8 @@ disablePolicyChecks: false
 ```
 If `disablePolicyChecks: true`, Istio is not enforcing policy. See [Istio docs](https://istio.io/docs/tasks/policy-enforcement/enabling-policy/).
 
+IMPORTANT: If you're running Istio 1.1.6 or prior, your service port must be named and must not be a "tcp" port! See [issue #13868](https://github.com/istio/istio/issues/13868) and the [service port naming documentation](https://istio.io/help/faq/traffic-management/#naming-port-convention).
+
 ### Are there errors in the policy mixer log?
 ```
 $ kubectl -n istio-system logs `kubectl -n istio-system get po -l istio-mixer-type=policy -o 'jsonpath={.items[0].metadata.name}';` mixer | grep error
