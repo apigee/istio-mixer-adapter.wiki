@@ -7,7 +7,7 @@
 Use image: apigee-adapter:latest
 
 
-### Adapter smoke tests
+### Adapter smoke tests (MacOS, Docker Desktop)
 
 Install Istio and helloworld
 
@@ -24,10 +24,10 @@ Install adapter, rule, and test apikey
     cd $ADAPTER
     DRYRUN=1 bin/build_release.sh
 
-    dist/apigee-istio_darwin_amd64/apigee-istio provision -o ${ORG} -e ${ENV} -f > samples/apigee/handler.yaml
+    dist/istio-mixer-adapter_darwin_amd64/apigee-istio provision -o ${ORG} -e ${ENV} -f > samples/apigee/handler.yaml
 
     cat samples/apigee/handler.yaml
-    dist/apigee-istio_darwin_amd64/apigee-istio version -o ${ORG} -e ${ENV}
+    dist/istio-mixer-adapter_darwin_amd64/apigee-istio version -o ${ORG} -e ${ENV}
 
     kubectl apply -f samples/apigee/adapter.yaml
     kubectl apply -f samples/apigee/definitions.yaml
