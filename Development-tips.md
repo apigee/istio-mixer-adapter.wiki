@@ -39,8 +39,8 @@ Install adapter, rule, and test apikey
 
 Edit samples/apigee/authentication-policy.yaml
 
-    issuer: https://theganyo1-eval-test.apigee.net/istio-auth/token
-    jwksUri: https://theganyo1-eval-test.apigee.net/istio-auth/certs
+    issuer: https://{$ORG}-${ENV}.apigee.net/istio-auth/token
+    jwksUri: https://{$ORG}-${ENV}.apigee.net/istio-auth/certs
 
 Apply auth policy and test JWT
 
